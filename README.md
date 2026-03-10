@@ -144,3 +144,31 @@ Para eliminar la infraestructura creada, se puede utilizar:
 ```bash
 terraform destroy --var-file="dev.tfvars" -auto-approve
 ```
+
+---
+
+### **Historial de Ejecución (Paso a Paso)**
+
+A continuación se detallan los pasos realizados en la última sesión para el despliegue y posterior eliminación de la infraestructura:
+
+1. **Intento Fallido (Error EOF)**:
+   Se ejecutó `terraform apply`, se ingresó la variable `azdaniel`, pero el proceso se interrumpió por un error de `EOF` durante la confirmación final.
+
+2. **Despliegue Exitoso**:
+   Se re-intentó la operación, ingresando `yes` correctamente. Terraform aprovisionó los 5 recursos en aproximadamente 4 minutos:
+   - **Resource Group**: Creado en 28s.
+   - **Service Plan**: Creado en 20s.
+   - **Storage Account**: Creado en 1m 14s.
+   - **Function App**: Creada en 1m 40s.
+   - **Function**: Creada en 53s.
+
+   **Resultado**: `Apply complete! Resources: 5 added, 0 changed, 0 destroyed.`
+   **URL Generada**: `https://azdaniel.azurewebsites.net/api/azdaniel`
+
+3. **Intento de Destrucción Cancelado**:
+   Se ejecutó `terraform destroy`. Al solicitar confirmación, se ingresó erróneamente el nombre de la función (`azdaniel`) en lugar de `yes`, lo que canceló el proceso.
+
+4. **Destrucción Exitosa**:
+   Se ejecutó nuevamente `terraform destroy`, se confirmó con `yes`, y Terraform eliminó los 5 recursos en cascada (aproximadamente 1 minuto en total).
+
+   **Resultado**: `Destroy complete! Resources: 5 destroyed.`

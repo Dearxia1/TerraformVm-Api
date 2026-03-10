@@ -1,5 +1,3 @@
-output "url" {
-  value       = azurerm_function_app_function.faf.invocation_url
-  sensitive   = false
-  description = "description"
+output "vm_public_ip" {
+  value = module.virtual_machine.public_ip_address
 }
