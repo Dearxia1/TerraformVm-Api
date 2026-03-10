@@ -1,15 +1,13 @@
-# 🚀 Azure Infrastructure with Terraform
+# ⚡ Azure Function with Terraform (Main Branch)
 
-Este proyecto automatiza la creación de infraestructura en Azure utilizando Terraform. Incluye dos ejercicios principales:
-1. **Máquina Virtual (VM)**: Una VM Linux con acceso SSH.
-2. **Azure Function (Lambda)**: Una función serverless con un trigger HTTP.
+Este proyecto automatiza el despliegue de una **Azure Function (Serverless)** con un disparador HTTP utilizando Terraform.
 
 ---
 
 ## 🛠️ Requisitos Previos
 
 - [Terraform](https://www.terraform.io/downloads) instalado.
-- [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) instalado.
+- [Azure CLI](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) instalado y sesión iniciada (`az login`).
 - Una suscripción activa de Azure.
 
 ---
@@ -22,72 +20,62 @@ Para proteger tus credenciales, este proyecto utiliza un archivo `.tfvars` que e
    ```powershell
    copy terraform.tfvars.example terraform.tfvars
    ```
-2. **Edita `terraform.tfvars`** con tus credenciales reales (Subscription ID, Tenant ID, etc.).
+2. **Edita `terraform.tfvars`** con tus credenciales reales:
+   - `subscription_id`
+   - `client_id`
+   - `client_secret`
+   - `tenant_id`
 
 ---
 
-## 🚀 Despliegue de la Infraestructura
+## 🚀 Despliegue de la Función
 
-Sigue estos comandos para inicializar y desplegar todo el proyecto:
+Sigue estos comandos para inicializar y desplegar la Azure Function:
 
 ### 1. Inicializar Terraform
-Descarga los proveedores necesarios (Azure RM).
 ```powershell
 terraform init
 ```
 
 ### 2. Planificar el despliegue
-Previsualiza los cambios que se realizarán en tu cuenta de Azure.
 ```powershell
 terraform plan
 ```
 
 ### 3. Aplicar los cambios
-Crea los recursos en Azure.
 ```powershell
 terraform apply -auto-approve
 ```
 
 ---
 
-## 💻 Ejercicio 1: Máquina Virtual (VM)
+## ⚡ Cómo probar la Función
 
-Este ejercicio despliega una VM Linux (Ubuntu) dentro de una Red Virtual y un Grupo de Seguridad que permite tráfico SSH (puerto 22).
+Una vez finalizado el despliegue, Terraform mostrará la URL de invocación en los outputs.
 
-**Para acceder a la VM:**
-Una vez terminado el `apply`, verás la IP pública en los outputs. Úsala para conectar por SSH:
+**Copia y pega la URL en tu navegador** o usa el siguiente comando:
 ```powershell
-ssh adminuser@<TU_IP_PUBLICA>
-```
-*(Usa el password definido en tu `terraform.tfvars`)*
-
----
-
-## ⚡ Ejercicio 2: Azure Function (Serverless)
-
-Este ejercicio despliega una Azure Function (Windows) con un disparador HTTP.
-
-**Para probar la función:**
-Copia la URL de invocación que aparece en los outputs de Terraform y pégala en tu navegador o usa `curl`:
-```powershell
+# Reemplaza <URL_DE_INVOCACION> con el valor del output "url"
 curl <URL_DE_INVOCACION>
 ```
+
+El código de la función se encuentra en [example/index.js](file:///c:/Users/danie/projectoazure/azfunction-tf/example/index.js).
 
 ---
 
 ## 🧹 Limpieza de Recursos
 
-Para evitar cargos innecesarios en Azure, destruye la infraestructura cuando termines:
+Para evitar cargos innecesarios en Azure, destruye la infraestructura al finalizar el ejercicio:
 ```powershell
 terraform destroy -auto-approve
 ```
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📁 Estructura del Proyecto (Versión Function App)
 
-- `main.tf`: Definición principal de recursos (Azure Function).
-- `modules/`: Módulos reutilizables para el Grupo de Recursos, Red y VM.
+- `main.tf`: Definición de Resource Group, Storage Account, Service Plan y Function App.
 - `variables.tf`: Definición de variables de entrada.
-- `outputs.tf`: Valores de salida (IPs, URLs).
+- `outputs.tf`: URL de invocación de la función.
+- `example/`: Código fuente de la función JavaScript.
 - `terraform.tfvars.example`: Plantilla segura para credenciales.
