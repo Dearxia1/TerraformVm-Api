@@ -1,0 +1,19 @@
+# Template para tus variables sensibles. 
+# INSTRUCCIONES:
+# 1. Copia este archivo y renómbralo a 'terraform.tfvars'
+# 2. Rellena los valores con tus credenciales reales.
+# 3. NUNCA subas 'terraform.tfvars' a Git (ya está en el .gitignore).
+
+# Azure Authentication
+subscription_id = "TU_SUBSCRIPTION_ID_AQUI"
+client_id       = "TU_APP_ID_AQUI"
+client_secret   = "TU_PASSWORD_AQUI"
+tenant_id       = "TU_TENANT_ID_AQUI"
+
+# VM Credentials
+admin_username  = "adminuser"
+admin_password  = "TuPasswordSeguro123!"
+
+# Otros
+name_function   = "tu-nombre-de-proyecto"
+location        = "West Europe"
